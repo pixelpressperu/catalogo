@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión - Administrador</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Estilos locales para la página de login: centrar texto bajo el logo */
+    .login-header .header-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      padding: 1.5rem 0;
+    }
+    .login-header .header-logo {
+      max-width: 220px;
+      height: auto;
+    }
+    .login-header .login-header-text h1 {
+      margin: 0.25rem 0 0;
+      font-size: 1.25rem;
+    }
+    .login-header .login-header-text p {
+      margin: 0.25rem 0 0;
+      font-size: 0.95rem;
+      color: #fff !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header login-header">
+    <div class="header-content">
+      <img src="images/pixelpress-logo.png" alt="PixelPress logo" class="header-logo" />
+      <div class="login-header-text">
+        <h1>Ingreso de administrador</h1>
+        <p>Introduce la contraseña para acceder al panel seguro.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="login-panel">
+      <div class="filter-card">
+        <h2>Iniciar sesión</h2>
+        <div id="loginMessage" class="admin-message"></div>
+        <label for="adminEmail">Correo electrónico</label>
+        <input id="adminEmail" type="email" placeholder="admin@ejemplo.com" autocomplete="username" />
+        <label for="adminPassword">Contraseña</label>
+        <input id="adminPassword" type="password" placeholder="Ingresa la contraseña" autocomplete="current-password" />
+        <button id="loginBtn" type="button">Acceder</button>
+        <p class="small-text">Si no conoces la contraseña, no utilices este panel.</p>
+        <a class="admin-link" href="index.html">Volver al catálogo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Login administrativo.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=20260722"></script>
+  <script src="login.js?v=20260722"></script>
+</body>
+</html>
+

@@ -1,0 +1,353 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrador - Catálogo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body.auth-check > * { display: none !important; }
+
+    /* Solo en PC: poner texto debajo del logo y en blanco */
+    @media screen and (min-width: 1024px) {
+      .admin-header .header-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.5rem;
+        padding: 1.5rem 0;
+      }
+      .admin-header .header-logo {
+        max-width: 220px;
+        height: auto;
+      }
+      .admin-header .admin-header-text h1 {
+        margin: 0.25rem 0 0;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+      .admin-header .admin-header-text p {
+        margin: 0.25rem 0 0;
+        color: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body class="auth-check">
+  <header class="site-header admin-header">
+    <div class="header-content">
+      <img src="images/pixelpress-logo.png" alt="PixelPress logo" class="header-logo" />
+      <div class="admin-header-text">
+        <h1>Panel de administrador</h1>
+        <p>Accede con tu contraseña para editar el catálogo.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="admin-panel" id="adminPanel">
+      <div class="filter-card">
+        <h3 class="admin-title">Administrar productos</h3>
+        <div class="admin-tabs">
+          <div class="tab-list" role="tablist" aria-label="Secciones de administración">
+            <button type="button" class="tab-button active" data-tab="category" role="tab" aria-selected="true">Categoría</button>
+            <button type="button" class="tab-button locked" data-tab="product" role="tab" aria-selected="false" aria-disabled="true">Producto</button>
+            <button type="button" class="tab-button locked" data-tab="subproduct" role="tab" aria-selected="false" aria-disabled="true">Subproductos</button>
+          </div>
+          <div class="tab-panels">
+            <section class="tab-panel active" data-tab-panel="category">
+              <div id="categoryMessage" class="admin-message"></div>
+              <div class="admin-field-group">
+                <label for="adminCategorySelect">Seleccionar categoría</label>
+                <select id="adminCategorySelect"></select>
+              </div>
+              <div class="admin-field-group">
+                <label for="newCategoryNameInput">Nombre categoría</label>
+                <input id="newCategoryNameInput" type="text" placeholder="Ingrese el nombre de la categoría" disabled />
+              </div>
+              <div class="admin-field-group">
+                <label for="newCategoryDescriptionInput">Descripción categoría</label>
+                <input id="newCategoryDescriptionInput" type="text" placeholder="Ingrese la descripción de la categoría" disabled />
+              </div>
+              <div class="admin-actions">
+                <button id="createCategoryBtn" type="button" class="new" disabled>Guardar categoría</button>
+                <button id="newCategoryBtn" type="button" class="new">Nueva categoría</button>
+                <button id="modifyCategoryBtn" type="button">Modificar categoría</button>
+                <button id="deleteCategoryBtn" type="button" class="delete" disabled>Eliminar categoría</button>
+                <button id="resetCategoryBtn" type="button">Limpiar categoría</button>
+                <button id="cancelCategoryBtn" type="button">Cancelar categoría</button>
+              </div>
+            </section>
+            <section class="tab-panel" data-tab-panel="product">
+              <div id="adminMessage" class="admin-message"></div>
+              <div class="admin-field-group">
+                <label for="adminProductSelect">Seleccionar producto</label>
+                <select id="adminProductSelect"></select>
+              </div>
+              <div class="admin-field-group">
+                <label for="productNameInput">Nombre</label>
+                <input id="productNameInput" type="text" placeholder="Ingrese el nombre del producto" disabled />
+              </div>
+              <div class="admin-field-group">
+                <label for="productDetailInput">Detalle</label>
+                <input id="productDetailInput" type="text" placeholder="Ingrese el detalle del producto" disabled />
+              </div>
+              <div class="admin-field-row">
+                <div>
+                  <label for="productCostInput">Costo</label>
+                  <input id="productCostInput" type="number" step="0.01" min="0" placeholder="Ingrese el costo" disabled />
+                </div>
+                <div>
+                  <label for="productQuantityInput">Cantidad</label>
+                  <input id="productQuantityInput" type="number" step="1" min="0" placeholder="Ingrese la cantidad" disabled />
+                </div>
+              </div>
+              <div class="admin-field-row checkbox-field-row">
+                <div class="checkbox-field">
+                  <input id="productOfertaCheckbox" type="checkbox" disabled />
+                  <label for="productOfertaCheckbox">Oferta producto</label>
+                  <span id="productOfferInfo" style="display:none;margin-left:8px;color:#6b7280;cursor:help;" title="Controles de oferta bloqueados para productos existentes. Presione 'Modificar producto' para editar.">ⓘ</span>
+                </div>
+                <div>
+                  <label for="productPorcentajeDescuentoInput">Porcentaje descuento (%)</label>
+                  <input id="productPorcentajeDescuentoInput" type="number" step="0.01" min="0" max="100" placeholder="0.00" disabled />
+                </div>
+              </div>
+              <div class="admin-field-row checkbox-field-row">
+                <div class="checkbox-field">
+                  <input id="productPersonalizadoCheckbox" type="checkbox" disabled />
+                  <label for="productPersonalizadoCheckbox">Personalizado</label>
+                </div>
+              </div>
+              <div class="admin-field-row">
+                <div>
+                  <label for="productCostoDescuentoPersonalizadoInput">Costo personalizado</label>
+                  <input id="productCostoDescuentoPersonalizadoInput" type="number" step="0.01" min="0" placeholder="0.00" disabled />
+                </div>
+                <div>
+                  <label for="productPorcentajeDescuentoPersonalizadoInput">Porcentaje descuento personalizado (%)</label>
+                  <input id="productPorcentajeDescuentoPersonalizadoInput" type="number" step="0.01" min="0" max="100" placeholder="0.00" disabled />
+                </div>
+              </div>
+              <div class="admin-field-group image-field-group">
+                <label for="productImageInput">Imagen del producto (.jpg/.jpeg)</label>
+                <div class="image-input-row">
+                  <input id="productImageInput" type="text" placeholder="Ingrese ruta local o cargue un JPG" disabled />
+                  <button id="importImageBtn" type="button" class="upload-button" aria-label="Importar imagen JPG" title="Importar imagen JPG" disabled>
+                    <span class="upload-icon" aria-hidden="true">&#8593;</span>
+                  </button>
+                </div>
+                <input id="productImageFileInput" type="file" accept="image/jpeg" style="display: none;" />
+              </div>
+              <div class="admin-actions">
+                <button id="saveProductBtn" type="button">Guardar producto</button>
+                <button id="newProductBtn" type="button" class="new">Nuevo producto</button>
+                <button id="modifyProductBtn" type="button">Modificar producto</button>
+                <button id="deleteProductBtn" type="button" class="delete">Eliminar producto</button>
+                <button id="resetProductBtn" type="button">Limpia producto</button>
+                <button id="cancelProductBtn" type="button">Cancelar producto</button>
+              </div>
+            </section>
+            <section class="tab-panel" data-tab-panel="subproduct">
+              <div id="subproductMessage" class="admin-message"></div>
+              <div class="admin-field-group">
+                <label for="adminSubproductSelect">Seleccionar subproducto</label>
+                <select id="adminSubproductSelect"></select>
+              </div>
+              <div class="admin-field-group">
+                <label for="subproductNameInput">Nombre subproducto</label>
+                <input id="subproductNameInput" type="text" placeholder="Nombre del subproducto" disabled />
+              </div>
+              <div class="admin-field-group">
+                <label for="subproductDetailInput">Detalle subproducto</label>
+                <input id="subproductDetailInput" type="text" placeholder="Detalle" disabled />
+              </div>
+              <div class="admin-field-row">
+                <div>
+                  <label for="subproductCostInput">Costo</label>
+                  <input id="subproductCostInput" type="number" step="0.01" min="0" placeholder="Costo" disabled />
+                </div>
+                <div>
+                  <label for="subproductQuantityInput">Cantidad</label>
+                  <input id="subproductQuantityInput" type="number" step="1" min="0" placeholder="Cantidad" disabled />
+                </div>
+              </div>
+              <div class="admin-field-row checkbox-field-row">
+                <div class="checkbox-field">
+                  <input id="subproductOfertaCheckbox" type="checkbox" disabled />
+                  <label for="subproductOfertaCheckbox">Oferta subproducto</label>
+                </div>
+                <div>
+                  <label for="subproductPorcentajeDescuentoInput">Porcentaje descuento (%)</label>
+                  <input id="subproductPorcentajeDescuentoInput" type="number" step="0.01" min="0" max="100" placeholder="0.00" disabled />
+                </div>
+              </div>
+              <div class="admin-field-row checkbox-field-row">
+                <div class="checkbox-field">
+                  <input id="subproductPersonalizadoCheckbox" type="checkbox" disabled />
+                  <label for="subproductPersonalizadoCheckbox">Personalizado</label>
+                </div>
+              </div>
+              <div class="admin-field-row">
+                <div>
+                  <label for="subproductCostoDescuentoPersonalizadoInput">Costo personalizado</label>
+                  <input id="subproductCostoDescuentoPersonalizadoInput" type="number" step="0.01" min="0" placeholder="0.00" disabled />
+                </div>
+                <div>
+                  <label for="subproductPorcentajeDescuentoPersonalizadoInput">Porcentaje descuento personalizado (%)</label>
+                  <input id="subproductPorcentajeDescuentoPersonalizadoInput" type="number" step="0.01" min="0" max="100" placeholder="0.00" disabled />
+                </div>
+              </div>
+              <div class="admin-field-group image-field-group">
+                <label for="subproductImageInput">Imagen del subproducto (.jpg/.jpeg)</label>
+                <div class="image-input-row">
+                  <input id="subproductImageInput" type="text" placeholder="Ingrese ruta local o cargue un JPG" disabled />
+                  <button id="importSubImageBtn" type="button" class="upload-button" aria-label="Importar imagen JPG" title="Importar imagen JPG" disabled>
+                    <span class="upload-icon" aria-hidden="true">&#8593;</span>
+                  </button>
+                </div>
+                <input id="subproductImageFileInput" type="file" accept="image/jpeg" style="display: none;" />
+              </div>
+              <div class="admin-actions">
+                <button id="saveSubproductBtn" type="button">Guardar subproducto</button>
+                <button id="newSubproductBtn" type="button" class="new">Nuevo subproducto</button>
+                <button id="modifySubproductBtn" type="button">Modificar subproducto</button>
+                <button id="deleteSubproductBtn" type="button" class="delete">Eliminar subproducto</button>
+                <button id="resetSubproductBtn" type="button">Limpiar subproducto</button>
+                <button id="cancelSubproductBtn" type="button">Cancelar subproducto</button>
+              </div>
+            </section>
+          </div>
+        </div>
+        
+        <section class="admin-search-section">
+          <h3 class="admin-subtitle">Buscar por código (solo código)</h3>
+          <div class="admin-field-row search-row">
+            <div class="admin-field-group search-field-group">
+              <label for="adminCodeSearchInput">Ingrese código de producto o subproducto a buscar:</label>
+              <input id="adminCodeSearchInput" type="text" placeholder="Ingrese product_code o subproduct_code" />
+            </div>
+          </div>
+          <div id="adminCodeSearchMessage" class="admin-message"></div>
+        </section>
+        <div id="adminCodeSearchResult" class="admin-search-result"></div>
+
+        <div class="admin-actions">
+          <a href="index.html">Ver catálogo cliente</a>
+        </div>
+        
+        <section class="admin-stats-section" aria-label="Estadísticas de visitas">
+          <h3 class="admin-subtitle">Visitas a index.html</h3>
+          <div class="admin-stats-row" style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.75rem;">
+            <div class="admin-stat-card" style="flex:1 1 120px;padding:1rem;border-radius:0.75rem;background:#fff;box-shadow:0 8px 20px rgba(15,23,42,0.06);text-align:center;">
+              <div style="font-size:1.6rem;font-weight:700;color:#111827" id="pv-daily">—</div>
+              <div style="font-size:0.85rem;color:#6b7280;margin-top:0.25rem;">Hoy</div>
+            </div>
+            <div class="admin-stat-card" style="flex:1 1 120px;padding:1rem;border-radius:0.75rem;background:#fff;box-shadow:0 8px 20px rgba(15,23,42,0.06);text-align:center;">
+              <div style="font-size:1.6rem;font-weight:700;color:#111827" id="pv-weekly">—</div>
+              <div style="font-size:0.85rem;color:#6b7280;margin-top:0.25rem;">Últimos 7 días</div>
+            </div>
+            <div class="admin-stat-card" style="flex:1 1 120px;padding:1rem;border-radius:0.75rem;background:#fff;box-shadow:0 8px 20px rgba(15,23,42,0.06);text-align:center;">
+              <div style="font-size:1.6rem;font-weight:700;color:#111827" id="pv-monthly">—</div>
+              <div style="font-size:0.85rem;color:#6b7280;margin-top:0.25rem;">Últimos 30 días</div>
+            </div>
+          </div>
+          <div style="margin-top:0.6rem;"><button id="pv-refresh-btn" type="button">Actualizar</button></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  </footer>
+
+  <div id="adminConfirmationModal" class="confirmation-modal" aria-hidden="true">
+    <div class="confirmation-modal-backdrop" data-close="true"></div>
+    <div class="confirmation-modal-content" role="dialog" aria-modal="true" aria-labelledby="confirmationModalTitle">
+      <p id="confirmationModalMessage"></p>
+      <div class="admin-message-actions confirmation-actions">
+        <button id="confirmationModalConfirm" type="button">Confirmar</button>
+        <button id="confirmationModalCancel" type="button" class="cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    (async function(){
+      try {
+        // Wait briefly for supabase client to be created by supabase-config.js
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        let waited = 0;
+        while (typeof supabaseClient === 'undefined' && waited < 3000) {
+          await wait(100);
+          waited += 100;
+        }
+        if (typeof supabaseClient === 'undefined') {
+          console.error('supabaseClient not available');
+          window.location.href = 'login.html';
+          return;
+        }
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (!user) {
+          window.location.href = 'login.html';
+          return;
+        }
+        document.body.classList.remove('auth-check');
+      } catch (err) {
+        console.error('Auth check failed', err);
+        try { window.location.href = 'login.html'; } catch(e) {}
+      }
+    })();
+  </script>
+  <script>
+    // Fetch page view counts for index.html (daily, weekly, monthly)
+    (async function(){
+      try {
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        let waited = 0;
+        while (typeof supabaseClient === 'undefined' && waited < 3000) { await wait(100); waited += 100; }
+        if (typeof supabaseClient === 'undefined') return;
+
+        async function fetchCount(sinceISO) {
+          try {
+            const resp = await supabaseClient
+              .from('page_views')
+              .select('*', { count: 'exact' })
+              .eq('page', 'index.html')
+              .gte('viewed_at', sinceISO);
+            if (resp.error) throw resp.error;
+            return resp.count || 0;
+          } catch (e) {
+            console.warn('count query failed', e);
+            return 'N/A';
+          }
+        }
+
+        async function refreshCounts() {
+          const now = new Date();
+          const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
+          const weekStart = new Date(Date.now() - (6 * 24 * 60 * 60 * 1000)).toISOString();
+          const monthStart = new Date(Date.now() - (29 * 24 * 60 * 60 * 1000)).toISOString();
+
+          const daily = await fetchCount(dayStart);
+          const weekly = await fetchCount(weekStart);
+          const monthly = await fetchCount(monthStart);
+
+          document.getElementById('pv-daily').textContent = daily;
+          document.getElementById('pv-weekly').textContent = weekly;
+          document.getElementById('pv-monthly').textContent = monthly;
+        }
+
+        document.getElementById('pv-refresh-btn')?.addEventListener('click', refreshCounts);
+        // initial load
+        refreshCounts();
+      } catch (e) { console.error('pv stats error', e); }
+    })();
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>
+

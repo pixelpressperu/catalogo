@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="eq-SaJKZcyVsmdh1ElTvlScwtP-9TZ0Sj4px7WE2poE" />
+  <title>Catálogo de Productos</title>
+  <meta name="description" content="PIXELPRESS - Descubre nuestra colección de regalos corporativos, tazas personalizadas, mochilas y más. Soluciones para cada ocasión desde regalos hasta recuerdos especiales.">
+  <meta name="keywords" content="regalos corporativos, tazas personalizadas, mochilas, polos personalizados, regalos personalizados, termos personalizados, bolsas transparentes de PVC, llaveros personalizados, trofeos personalizados, cartel de bienvenida, impresión DTF Textil, impresión UVDTF de alta calidad, recuerdos personalizados, corte láser, medallas personalizadas, pañolenci">
+  <meta property="og:title" content="Catálogo de Productos | PixelPress Perú">
+  <meta property="og:description" content="Descubre nuestra colección de regalos corporativos y personalizados">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pixelpressperu.github.io/catalogo/">
+  <meta property="og:image" content="https://pixelpressperu.github.io/catalogo/images/pixelpress-logo.jpg">
+  <link rel="icon" type="image/png" href="images/pixelpress-logo.png">
+  <link rel="apple-touch-icon" href="images/pixelpress-logo.png">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Override for Nueva colección badge to ensure immediate visual impact */
+    .site-header .header-content .header-side-right .header-card.header-card-featured .header-card-badge {
+      padding: 0.36rem 0.9rem !important;
+      font-size: 0.9rem !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.35rem !important;
+      background: linear-gradient(90deg, #ff8c1a, #ff6b00) !important;
+      color: #ffffff !important;
+      font-weight: 900 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.12em !important;
+      border-radius: 999px !important;
+      box-shadow: 0 10px 30px rgba(255,140,26,0.28) !important;
+      border: 1px solid rgba(255,255,255,0.14) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
+    }
+    .site-header .header-content .header-side-right .header-card.header-card-featured .header-card-badge:hover {
+      transform: translateY(-4px) scale(1.02) !important;
+      box-shadow: 0 18px 40px rgba(255,140,26,0.36) !important;
+      cursor: pointer !important;
+    }
+    @media (max-width: 680px) {
+      .site-header .header-content .header-side-right .header-card.header-card-featured .header-card-badge {
+        font-size: 0.82rem !important;
+        padding: 0.32rem 0.7rem !important;
+      }
+      /* Reducir completamente el espacio entre catalog-header y siguiente sección en móvil */
+      .catalog-header {
+        padding-bottom: 0 !important;
+        margin-bottom: 0 !important;
+      }
+      .product-search-bar {
+        margin-top: 0 !important;
+      }
+      /* Logo más grande solo en móvil */
+      .site-header .header-content .header-brand .header-logo {
+        max-width: 260px !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      /* Añadir un pequeño espacio después de la descripción para que no quede pegada al margen */
+      .catalog-header #categoryDescription {
+        margin-bottom: 1rem !important;
+      }
+      /* Reducir interlineado entre título y descripción en móvil */
+      .catalog-header #categoryTitle {
+        line-height: 1.05 !important;
+        margin-bottom: 0.25rem !important;
+      }
+      .catalog-header #categoryDescription {
+        line-height: 1.1 !important;
+        margin-top: 0 !important;
+      }
+    }
+    @media screen and (min-width: 1024px) {
+      .site-header .header-content {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      .site-header .header-content .header-side-left,
+      .site-header .header-content .header-side-right .header-card.header-card-featured,
+      .site-header .header-content .header-side-right .header-card.header-card-featured .header-card-visual {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="catalog-page">
+  <header class="site-header">
+    <div class="header-content">
+      <div class="header-side header-side-left">
+        <p class="header-kicker">Servicio Premium</p>
+        <h2>Diseña.<br /><span>Personaliza.</span><br />Sorprende.</h2>
+      </div>
+
+      <div class="header-brand">
+        <img src="images/pixelpress-logo.png" alt="PixelPress logo" class="header-logo" />
+        <div>
+          <h1 class="script-title">Catálogo de Productos</h1>
+          <p>Explora categorías y encuentra los mejores productos disponibles.</p>
+        </div>
+      </div>
+
+      <div class="header-side header-side-right">
+        <div class="header-card header-card-featured">
+          <div class="header-card-visual">
+            <img src="images/pers1.png" alt="Pers1" />
+            <img src="images/pers2.png" alt="Pers2" />
+            <img src="images/pers3.png" alt="Pers3" />
+          </div>
+          <div class="header-card-content">
+            <div class="header-card-badge">Nueva colección</div>
+            <h3>Soluciones para cada ocasión</h3>
+            <p>Desde regalos corporativos hasta recuerdos y piezas especiales para celebrar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="filter-panel">
+      <div class="filter-card">
+        <label for="categorySelect">Selecciona una categoría</label>
+        <select id="categorySelect" aria-label="Seleccionar categoría" disabled>
+          <option value="">Cargando categorías...</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="catalog-panel">
+      <div class="catalog-header">
+        <h2 id="categoryTitle">Categoría</h2>
+        <p id="categoryDescription">Elige una categoría para descubrir sus productos.</p>
+      </div>
+      <div class="product-search-bar">
+        <div class="search-header">
+          <span class="search-chip">Buscar por nombre, detalle o código</span>
+          <p class="search-hint">Escribe palabras clave o códigos y verás productos y subproductos coincidentes.</p>
+        </div>
+        <div class="search-input-group">
+          <input id="productSearch" type="search" placeholder="Ej: bolso rojo, zapatilla, elegante" autocomplete="off" />
+          <button id="clearSearch" type="button" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+      <div class="pagination-row">
+        <div class="pagination-controls">
+          <button id="prevPageBtn" type="button" disabled>Anterior</button>
+          <span id="pageInfo">Página 1 de 1</span>
+          <button id="nextPageBtn" type="button" disabled>Siguiente</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="imageModal" class="image-modal" aria-hidden="true">
+    <div class="image-modal-backdrop" data-close="true"></div>
+    <div class="image-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalImageCaption">
+      <button id="closeImageModal" type="button" class="image-modal-close" aria-label="Cerrar imagen">&times;</button>
+      <button id="prevImageBtn" type="button" class="image-modal-nav prev" aria-label="Imagen anterior">‹</button>
+      <button id="nextImageBtn" type="button" class="image-modal-nav next" aria-label="Siguiente imagen">›</button>
+      <div class="modal-body">
+        <div class="modal-image-frame">
+          <img id="modalImage" src="" alt="Imagen ampliada" />
+          <div class="modal-image-counter" id="modalImageCounter"></div>
+        </div>
+        <div class="modal-detail-panel">
+          <h3 id="modalImageCaption" class="modal-image-title"></h3>
+          <p id="modalImageDetail" class="modal-image-detail"></p>
+          <div id="modalProductCode" class="modal-product-code" aria-live="polite"></div>
+          <div id="modalPriceDetails" class="modal-price-details"></div>
+          <div id="modalStockStatus" class="modal-stock-status" aria-live="polite"></div>
+          <a id="galleryWhatsappContact" href="#" class="whatsapp-float gallery-whatsapp-contact" aria-label="Consultar por WhatsApp">
+            <span class="whatsapp-icon" aria-hidden="true">🟢</span>
+            <span>Consultar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Transformamos ideas en experiencias visuales.</p>
+  </footer>
+
+  <a id="whatsappContact" href="#" class="whatsapp-float" aria-label="Consultas WhatsApp">
+    <span class="whatsapp-icon">🟢</span>
+    <span class="whatsapp-text">Consultas WhatsApp</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+    // Register a page view for index.html (once per day per browser) using Supabase.
+    // If localStorage is unavailable (private mode / mobile restrictions), we still try to record the view.
+    (async function(){
+      try {
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        let waited = 0;
+        while (typeof supabaseClient === 'undefined' && waited < 3000) { await wait(100); waited += 100; }
+        if (typeof supabaseClient === 'undefined') return;
+
+        const lastKey = 'pv_index_last_date';
+        const today = new Date().toISOString().slice(0,10);
+        let alreadyCountedToday = false;
+        let storageAvailable = true;
+
+        try {
+          const prev = localStorage.getItem(lastKey);
+          if (prev === today) {
+            alreadyCountedToday = true;
+          }
+        } catch (storageError) {
+          storageAvailable = false;
+          console.warn('localStorage unavailable, page view dedup disabled:', storageError);
+        }
+
+        if (alreadyCountedToday) return;
+
+        const { error } = await supabaseClient.from('page_views').insert({ page: 'index.html' });
+        if (error) {
+          console.warn('page view not recorded:', error.message || error);
+          return;
+        }
+
+        if (storageAvailable) {
+          try {
+            localStorage.setItem(lastKey, today);
+          } catch (storageError) {
+            console.warn('Failed to save page view date to localStorage:', storageError);
+          }
+        }
+      } catch (e) {
+        console.error('view tracking error', e);
+      }
+    })();
+  </script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const whatsappContacts = document.querySelectorAll('#whatsappContact, #galleryWhatsappContact');
+      if (!whatsappContacts.length) return;
+
+      const whatsappPhone = '51951518815';
+      const whatsappMessage = '¡Hola!, deseo saber información sobre los productos de Pixelpress';
+      const encodedMessage = encodeURIComponent(whatsappMessage);
+      const isMobileDevice = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+      const mobileWhatsappUrl = `whatsapp://send?phone=${whatsappPhone}&text=${encodedMessage}`;
+      const mobileFallbackUrl = `https://wa.me/${whatsappPhone}?text=${encodedMessage}`;
+      const webWhatsappUrl = `https://web.whatsapp.com/send?phone=${whatsappPhone}&text=${encodedMessage}`;
+
+      whatsappContacts.forEach((whatsappContact) => {
+        whatsappContact.href = isMobileDevice ? mobileWhatsappUrl : webWhatsappUrl;
+        whatsappContact.addEventListener('click', (event) => {
+          event.preventDefault();
+          if (isMobileDevice) {
+            let appOpened = false;
+            const markAppOpened = () => { appOpened = true; };
+            document.addEventListener('visibilitychange', markAppOpened, { once: true });
+            window.location.href = mobileWhatsappUrl;
+            window.setTimeout(() => {
+              if (!appOpened && document.visibilityState === 'visible') {
+                window.location.href = mobileFallbackUrl;
+              }
+            }, 1200);
+            return;
+          }
+          window.open(webWhatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
